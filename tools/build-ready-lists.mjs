@@ -28,6 +28,10 @@ const HUB_NAME = 'Listes de mots prêtes';
 const APP_STORE = (slug) =>
   `https://apps.apple.com/app/apple-store/id6800422398?pt=123491687&ct=liste-${slug}&mt=8`;
 
+// Ligne Android des articles (décision D14 du 20 oct.) : à supprimer le jour
+// où Android est en vente.
+const ANDROID_LINE = `<p><em>Vous êtes sur Android ? <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6Enz-XzyMihknQez46zpaFBJrGY4rhkXU1Q1qsjeaNFgImw/viewform" rel="noopener">Devenez testeur</a>, on vous prévient à l'ouverture du test.</em></p>`;
+
 // Libellés des thèmes : ceux de l'app (apps/mobile/constants/strings.ts,
 // lists.ready.themes).
 const THEME_LABELS = {
@@ -52,9 +56,9 @@ const THEME_TIPS = {
   invariables:
     "Ces mots ne changent jamais : une fois sus, ils le sont pour de bon. Faites-les écrire dans des phrases courtes, quelques mots par soir, puis reprenez seulement ceux qui ont été ratés. Inutile de les copier en colonne : c'est dans une phrase qu'ils seront dictés.",
   accords:
-    "Ici, la difficulté n'est pas le mot mais sa forme dans la phrase. Demandez à votre enfant d'écrire chaque mot dans une phrase qui oblige à l'accorder, puis de tracer une flèche vers le mot qui commande l'accord. Changer un nom ou un sujet (un, une, des) fait un bon exercice de deux minutes.",
+    "Ici, la difficulté n'est pas le mot lui-même mais la forme qu'il prend dans la phrase : au pluriel, au féminin, ou accordé avec un autre mot. Demandez à votre enfant d'écrire chaque mot dans une courte phrase où la question se pose (des chevaux, une robe blanche, des yeux marron, elles sont parties), puis de tracer une flèche vers le mot qui décide de l'accord. Les mots qui ont résisté, et les exceptions de la consigne, reviennent le lendemain dans une nouvelle phrase.",
   conjugaison:
-    "La liste donne l'infinitif ; la dictée, elle, donnera le verbe conjugué. Faites conjuguer chaque verbe au temps de la consigne avec deux ou trois sujets différents (je, nous, ils), à l'oral puis à l'écrit. Les verbes qui résistent reviennent le lendemain, seuls, dans une nouvelle phrase.",
+    "La liste donne l'infinitif ; la dictée, elle, donnera le verbe conjugué. Faites conjuguer chaque verbe au temps de la consigne avec deux ou trois sujets différents (je, nous, ils, ou il, elle, ils si la consigne demande la 3e personne), à l'oral puis à l'écrit. Les verbes qui résistent reviennent le lendemain, seuls, dans une nouvelle phrase.",
   saison:
     "Ces mots se prêtent bien à une petite histoire : demandez à votre enfant de raconter une journée de cette saison avec le plus de mots possible de la liste, puis d'en écrire deux ou trois phrases. Un mot employé dans sa propre histoire a plus de sens qu'un mot récité en colonne.",
 };
@@ -255,6 +259,8 @@ ${words}
   <p><a class="bouton" href="${esc(APP_STORE(list.slug))}" rel="noopener">Faire cette dictée dans Galilou</a></p>
   <p class="petit">Disponible sur iPhone.</p>
 </section>
+
+${ANDROID_LINE}
 ${others}
 <p><a href="index.html">Toutes les listes prêtes, du CE2 à la 4e</a></p>
 
@@ -330,6 +336,10 @@ ${items}
 <p class="chapeau">Des listes de mots écrites pour Galilou, pour lancer une vraie dictée même sans liste sous la main. Chaque page donne les mots, un conseil de révision, et la dictée prête dans l'application.</p>
 
 <p>Si votre enfant a une liste dans son cahier, c'est elle qu'il faut travailler d'abord : ces listes servent les semaines où il n'y en a pas, ou pour revoir un son, un accord, une conjugaison.</p>
+
+<p>Galilou est disponible sur iPhone : chaque page de liste a son bouton pour faire la dictée dans l'application.</p>
+
+${ANDROID_LINE}
 ${sections}
 </article>
 </main>
@@ -371,13 +381,20 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, DIR);
 const { levels, lists } = readLibrary(resolve(source));
 
-mkdirSync(out, { recursive: true });
-const expected = new Set(['index.html', ...lists.map((l) => `${l.slug}.html`)]);
-for (const file of readdirSync(out)) {
-  if (file.endsWith('.html') && !expected.has(file)) unlinkSync(join(out, file));
+// Aucune page générée ne parle de gratuité ni de prix (le prix n'est pas décidé).
+const pages = new Map([
+  ...lists.map((l) => [`${l.slug}.html`, listPage(l, lists)]),
+  ['index.html', hubPage(levels, lists)],
+]);
+for (const [file, html] of pages) {
+  if (/gratuit|€|\beuros?\b|\bprix\b|\btarifs?\b/i.test(html)) fail(`${file} mentionne la gratuité ou un prix`);
 }
-for (const list of lists) writeFileSync(join(out, `${list.slug}.html`), listPage(list, lists));
-writeFileSync(join(out, 'index.html'), hubPage(levels, lists));
+
+mkdirSync(out, { recursive: true });
+for (const file of readdirSync(out)) {
+  if (file.endsWith('.html') && !pages.has(file)) unlinkSync(join(out, file));
+}
+for (const [file, html] of pages) writeFileSync(join(out, file), html);
 updateSitemap(join(root, 'sitemap.xml'), lists);
 
 console.log(`build-ready-lists : ${lists.length} pages de listes, index et sitemap écrits dans ${out}`);
