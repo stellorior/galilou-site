@@ -26,7 +26,7 @@
 
 <h1>Politique de confidentialité</h1>
 <p class="chapeau">Galilou est utilisé par des parents pour préparer leur enfant à une évaluation de français. Nous traitons donc des informations concernant des mineurs, et nous en collectons le strict minimum.</p>
-<span class="date">En vigueur au 21 décembre 2026</span>
+<span class="date">En vigueur au 23 décembre 2026</span>
 
 <h2>Qui est responsable de vos données</h2>
 <p>Le responsable du traitement est Édouard Blin, éditeur de l'application Galilou.</p>
@@ -64,10 +64,21 @@
 
 <h3>Les photos de listes de mots</h3>
 <div class="encadre">
-  <p>Quand vous photographiez la liste de la maîtresse, l'image est transmise à notre prestataire de reconnaissance de texte, qui en extrait les mots. <strong>Elle n'est enregistrée nulle part sur nos serveurs</strong> : ni en base de données, ni dans nos fichiers, ni dans nos journaux techniques. Seuls les mots extraits sont conservés.</p>
+  <p>Quand vous photographiez la liste de la maîtresse, l'image est transmise à notre prestataire de reconnaissance de texte, qui en extrait les mots. <strong>Elle n'est enregistrée nulle part sur nos serveurs</strong> : ni en base de données, ni dans nos fichiers, ni dans nos journaux techniques. De notre côté, seuls les mots extraits sont conservés. Notre prestataire, OpenAI, peut en revanche conserver l'image jusqu'à 30 jours afin de détecter d'éventuels abus de son service (voir « Les prestataires que nous utilisons »).</p>
   <p>La photo n'est pas conservée sur votre téléphone non plus : l'application en crée une copie de travail pour la lire et vous l'afficher pendant que vous vérifiez les mots. Cette copie est supprimée dès que vous validez ou quittez la vérification, ou dès que l'import échoue. Si l'application est fermée de force entre-temps, elle est supprimée au lancement suivant. La photo d'origine dans votre galerie n'est jamais modifiée ni supprimée.</p>
 </div>
 <p>Nous conservons en revanche la date et l'heure de chaque import, afin d'appliquer la limite quotidienne prévue pour ce service.</p>
+
+<h3>Les signalements techniques</h3>
+<p>Si l'application rencontre un problème inattendu et affiche un écran de secours, elle nous envoie un court signalement technique, qui nous aide à corriger le problème. Ce signalement contient uniquement :</p>
+<ul>
+  <li>l'écran concerné, sous une forme générique sans aucun identifiant (par exemple « (parent)/word-dictation/[id] ») ;</li>
+  <li>le type d'erreur technique ;</li>
+  <li>un message d'erreur technique nettoyé, de 120 caractères au plus ;</li>
+  <li>le système du téléphone (iOS ou Android) ;</li>
+  <li>la version de l'application.</li>
+</ul>
+<p>Il ne contient aucun contenu saisi par vous ou par votre enfant : ni prénom, ni mot, ni dictée, ni réponse. Il est rattaché à votre compte parent, enregistré chez Supabase avec le reste des données, et supprimé avec votre compte.</p>
 
 <h2>Ce que nous ne faisons pas</h2>
 <ul>
@@ -119,6 +130,7 @@
     </tr>
   </tbody>
 </table>
+<p>OpenAI peut conserver les données que nous lui transmettons jusqu'à 30 jours, afin de détecter d'éventuels abus de son service.</p>
 <p>Galilou ne transmet le prénom de votre enfant à aucun prestataire, à l'exception de Supabase, qui héberge la base de données. Le texte des instructions pour la dictée est en revanche envoyé tel quel à OpenAI : n'y écrivez ni prénom, ni information personnelle.</p>
 
 <h2>Les fichiers audio</h2>
@@ -144,15 +156,16 @@
 
 <h2>Combien de temps nous conservons vos données</h2>
 <p>Vos données sont conservées tant que votre compte existe. Nous n'effaçons rien automatiquement, afin que la progression de votre enfant reste disponible d'une année sur l'autre.</p>
-<p>Lorsque vous supprimez votre compte, l'effacement est immédiat et définitif.</p>
+<p>Lorsque vous supprimez votre compte, l'effacement est immédiat et définitif. Les données déjà transmises à OpenAI ne sont pas concernées : elles peuvent être conservées chez lui jusqu'à 30 jours (voir « Les prestataires que nous utilisons »).</p>
 
 <h2>Supprimer votre compte</h2>
 <div class="encadre">
   <p>Vous pouvez supprimer votre compte à tout moment depuis l'application : onglet <strong>Compte</strong>, puis <strong>Supprimer mon compte</strong>.</p>
-  <p>Sont alors effacés : votre compte et votre adresse e-mail, l'identifiant et les informations reçus d'Apple ou de Google si vous vous connectiez avec eux, votre réponse à la question « Comment avez-vous connu Galilou ? » si vous l'avez donnée, vos avis, les profils de vos enfants, vos listes de mots, les dictées générées, l'historique des séances et les fichiers audio associés. L'opération est irréversible et ne nécessite aucune démarche auprès de nous.</p>
+  <p>Sont alors effacés : votre compte et votre adresse e-mail, l'identifiant et les informations reçus d'Apple ou de Google si vous vous connectiez avec eux, votre réponse à la question « Comment avez-vous connu Galilou ? » si vous l'avez donnée, vos avis, les profils de vos enfants, vos listes de mots, les dictées générées, l'historique des séances, les fichiers audio associés et les signalements techniques rattachés à votre compte. L'opération est irréversible et ne nécessite aucune démarche auprès de nous.</p>
   <p><strong>Compte Apple</strong> : si vous vous êtes déjà connecté avec Apple, sur iPhone, l'application vous demande d'abord une confirmation Apple (par exemple Face ID). La suppression révoque alors aussi l'accès de Galilou à votre compte Apple. Si vous annulez cette confirmation, rien n'est supprimé. Si la révocation n'aboutit pas, votre compte Galilou est tout de même supprimé ; vous pouvez alors retirer Galilou vous-même dans les réglages de votre compte Apple, rubrique « Se connecter avec Apple ».</p>
   <p><strong>Compte Google</strong> : Galilou ne retire pas lui-même son accès à votre compte Google. Vous pouvez le faire dans les paramètres de votre compte Google (myaccount.google.com), rubrique « Sécurité », parmi les applications et services tiers connectés à votre compte.</p>
 </div>
+<p>Si vous avez désinstallé l'application ou ne pouvez plus vous connecter, la page <a href="suppression-compte.html">Supprimer son compte Galilou</a> explique comment demander la suppression par e-mail.</p>
 <p>Certaines informations restent enregistrées sur votre téléphone après une simple déconnexion. Supprimer l'application de votre appareil les efface.</p>
 
 <h2>Vos droits</h2>
