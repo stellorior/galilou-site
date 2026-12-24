@@ -1,0 +1,26 @@
+/* Nunito servie depuis galilou.com (aucune requête vers un service tiers).
+   Fichiers officiels Nunito, SIL Open Font License 1.1 : voir OFL.txt. */
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('Nunito_400Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('Nunito_700Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('Nunito_800ExtraBold.ttf') format('truetype');
+}
