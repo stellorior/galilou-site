@@ -144,9 +144,7 @@ function head({ title, description, canonical, ogTitle, ld }) {
 <meta property="og:site_name" content="Galilou">
 <meta property="og:locale" content="fr_FR">
 ${ld.map(jsonLd).join('\n')}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/nunito.css">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
