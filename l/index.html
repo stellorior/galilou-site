@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GAL-262 : page d'une liste partagée (https://galilou.com/l/?c=code). Le code est secret :
+     pas d'indexation, pas de referrer, et pas de mesure d'audience sur cette page. -->
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Une liste de mots partagée avec vous | Galilou</title>
+<meta name="description" content="Ouvrez la liste de mots et ajoutez-la dans Galilou.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Galilou">
+<meta property="og:title" content="Une liste de mots partagée avec vous">
+<meta property="og:description" content="Ouvrez la liste de mots et ajoutez-la dans Galilou.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../fonts/nunito.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* Styles propres à cette page (préfixe lp-), sans toucher à style.css. */
+  [hidden] { display: none !important; }
+  .lp-liste { background: var(--blanc); border: 1px solid var(--gris-clair); border-radius: 14px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; overflow-wrap: anywhere; }
+  .lp-liste h2 { margin: 0 0 0.5rem; padding-top: 0; border-top: 0; }
+  .lp-detail { color: var(--gris); margin: 0 0 0.35rem; white-space: pre-line; }
+  .lp-mots { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .lp-mots li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; margin: 0; padding: 0.45rem 0; border-top: 1px solid var(--gris-clair); font-size: 1.1rem; }
+  .lp-mots strong { font-weight: 800; }
+  .lp-mots mark { background: #FFF0A8; color: inherit; border-radius: 4px; padding: 0 0.25rem; }
+  .lp-nature { color: var(--gris); font-size: 0.85rem; }
+  .lp-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1rem; }
+  button.bouton { border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="contenu">
+    <a class="marque" href="../index.html">Galilou</a>
+    <nav>
+      <a href="../support.html">Aide</a>
+      <a href="../confidentialite.html">Confidentialité</a>
+    </nav>
+  </div>
+</header>
+
+<main class="contenu">
+
+<h1>Une liste de mots partagée avec vous</h1>
+
+<noscript>
+  <div class="encadre">
+    <p>Pour voir les mots ici, activez JavaScript dans les réglages de votre navigateur, puis rechargez la page.</p>
+  </div>
+</noscript>
+
+<div id="partage-etat" class="encadre" role="status" hidden>
+  <p id="partage-message"></p>
+  <p id="partage-reessayer" hidden><button class="bouton" type="button">Réessayer</button></p>
+</div>
+
+<section id="partage-liste" class="lp-liste" aria-labelledby="partage-titre" hidden>
+  <h2 id="partage-titre"></h2>
+  <p id="partage-niveau" class="lp-detail" hidden></p>
+  <p id="partage-theme" class="lp-detail" hidden></p>
+  <p id="partage-consigne" class="lp-detail" hidden></p>
+  <ul id="partage-mots" class="lp-mots"></ul>
+</section>
+
+<section aria-labelledby="partage-app">
+  <h2 id="partage-app">Faites-en une dictée avec Galilou</h2>
+  <p>Galilou transforme une liste de mots en vraie dictée, lue à voix haute par groupes de mots, du CE2 à la 4e.</p>
+  <p class="lp-actions">
+    <a class="bouton" href="https://apps.apple.com/fr/app/galilou-dict%C3%A9es/id6800422398" rel="noopener">Télécharger sur l'App Store</a>
+    <a class="bouton bouton-secondaire" href="../index.html">Découvrir Galilou</a>
+  </p>
+  <p id="partage-suite">Une fois Galilou installé sur votre iPhone, touchez de nouveau le lien que vous avez reçu pour ajouter la liste.</p>
+</section>
+
+<!-- Même bloc que l'accueil et les articles (GAL-280) : à remplacer par le lien Google Play le jour où Android est en vente -->
+<section id="android" class="attente" aria-labelledby="attente-titre">
+  <h2 id="attente-titre">Prévenez-moi à la sortie sur Android</h2>
+  <p>Vous êtes sur Android ? Galilou y arrive bientôt. Laissez votre adresse : nous vous écrirons le jour de la sortie.</p>
+  <form class="attente-form" data-attente-android action="https://vaunrwazcljnerpwvlqd.supabase.co/functions/v1/android-waitlist" method="post">
+    <label for="attente-email">Votre adresse e-mail</label>
+    <div class="attente-ligne">
+      <input id="attente-email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="prenom@exemple.fr">
+      <button class="bouton" type="submit">Me prévenir</button>
+    </div>
+    <label class="attente-case"><input type="checkbox" name="wants_news"> Recevoir aussi les nouveautés de Galilou</label>
+    <div class="attente-piege" aria-hidden="true">
+      <label for="attente-site">Laissez ce champ vide</label>
+      <input id="attente-site" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <p class="attente-message" role="status" aria-live="polite"></p>
+    <p class="attente-note">Pas de publicité, pas de traceur, désinscription en un clic. <a href="../confidentialite.html#liste-attente-android">Ce que nous faisons de votre adresse</a>.</p>
+  </form>
+  <p class="attente-note">Envie d'essayer Galilou avant tout le monde ? <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6Enz-XzyMihknQez46zpaFBJrGY4rhkXU1Q1qsjeaNFgImw/viewform" rel="noopener">Devenez testeur Android</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="contenu">
+    <p>Galilou · <a href="../index.html">Accueil</a> · <a href="../confidentialite.html">Confidentialité</a> · <a href="../questions-frequentes.html">Questions fréquentes</a> · <a href="mailto:hello@galilou.com">hello@galilou.com</a></p>
+  </div>
+</footer>
+
+<script src="../shared-list.js" defer></script>
+<script src="../waitlist.js" defer></script>
+</body>
+</html>
