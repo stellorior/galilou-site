@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- GAL-262 : page d'une liste partagée (https://galilou.com/l/?c=code). Le code est secret :
-     pas d'indexation, pas de referrer, et pas de mesure d'audience sur cette page. -->
+     pas d'indexation, pas de mesure d'audience, et les autres sites ne reçoivent que
+     l'origine (https://galilou.com), jamais le code. Ne pas mettre « no-referrer » ni
+     « same-origin » : sans JavaScript, le formulaire Android partirait avec
+     « Origin: null » et serait refusé. -->
 <meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin">
 <title>Une liste de mots partagée avec vous | Galilou</title>
 <meta name="description" content="Ouvrez la liste de mots et ajoutez-la dans Galilou.">
 <meta property="og:type" content="website">
@@ -29,6 +32,7 @@
   .lp-mots mark { background: #FFF0A8; color: inherit; border-radius: 4px; padding: 0 0.25rem; }
   .lp-nature { color: var(--gris); font-size: 0.85rem; }
   .lp-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1rem; }
+  .lp-annonce { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   button.bouton { border: 0; font: inherit; font-weight: 800; cursor: pointer; }
 </style>
 </head>
@@ -55,12 +59,13 @@
 </noscript>
 
 <div id="partage-etat" class="encadre" role="status" hidden>
-  <p id="partage-message"></p>
+  <p id="partage-message" tabindex="-1"></p>
   <p id="partage-reessayer" hidden><button class="bouton" type="button">Réessayer</button></p>
 </div>
+<p id="partage-annonce" class="lp-annonce" role="status"></p>
 
 <section id="partage-liste" class="lp-liste" aria-labelledby="partage-titre" hidden>
-  <h2 id="partage-titre"></h2>
+  <h2 id="partage-titre" tabindex="-1"></h2>
   <p id="partage-niveau" class="lp-detail" hidden></p>
   <p id="partage-theme" class="lp-detail" hidden></p>
   <p id="partage-consigne" class="lp-detail" hidden></p>

@@ -29,6 +29,10 @@
       texte: "Oups, la liste n'a pas pu s'ouvrir. Vérifiez votre connexion internet, puis réessayez.",
       reessayer: true,
       lienUtile: true
+    },
+    navigateur: {
+      texte: 'Ce navigateur est trop ancien pour afficher la liste. Ouvrez le lien dans un autre navigateur ou sur un autre appareil.',
+      lienUtile: true
     }
   };
 
@@ -37,6 +41,8 @@
   var reessayer = document.getElementById('partage-reessayer');
   var suite = document.getElementById('partage-suite');
   var liste = document.getElementById('partage-liste');
+  var titre = document.getElementById('partage-titre');
+  var annonce = document.getElementById('partage-annonce');
 
   function montrerEtat(nom) {
     message.textContent = ETATS[nom].texte;
@@ -69,7 +75,7 @@
   }
 
   function montrerListe(donnees) {
-    document.getElementById('partage-titre').textContent = donnees.title || 'Liste de mots';
+    titre.textContent = donnees.title || 'Liste de mots';
     remplir('partage-niveau', 'Niveau : ', donnees.grade_level);
     remplir('partage-theme', 'Thème : ', donnees.theme);
     remplir('partage-consigne', 'Consigne : ', donnees.instructions);
@@ -80,14 +86,19 @@
       mots.appendChild(creerMot(mot));
     });
 
+    // Après « Réessayer », le focus est sur le message qui disparaît : il passe au
+    // titre, que le lecteur d'écran lit. Sinon le focus ne bouge pas, on annonce.
+    var focusSurMessage = document.activeElement === message;
     etat.hidden = true;
     suite.hidden = false;
     liste.hidden = false;
+    if (focusSurMessage) titre.focus();
+    else annonce.textContent = 'La liste est affichée : ' + titre.textContent;
   }
 
   function charger() {
     if (!window.fetch || !window.URLSearchParams || !window.AbortController) {
-      montrerEtat('oups');
+      montrerEtat('navigateur');
       return;
     }
 
@@ -122,6 +133,9 @@
       });
   }
 
-  reessayer.querySelector('button').addEventListener('click', charger);
+  reessayer.querySelector('button').addEventListener('click', function () {
+    message.focus(); // le bouton va disparaître
+    charger();
+  });
   charger();
 })();
