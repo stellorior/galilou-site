@@ -1,4 +1,20 @@
 {
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "W2C3339P72.com.galilou.galilou"
+        ],
+        "components": [
+          {
+            "/": "/l/",
+            "?": { "c": "?*" },
+            "comment": "Liste de mots partagée (GAL-262)"
+          }
+        ]
+      }
+    ]
+  },
   "webcredentials": {
     "apps": [
       "W2C3339P72.com.galilou.galilou"
